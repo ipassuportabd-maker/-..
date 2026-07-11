@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigiPostal</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- صدا با loop ولی بدون autoplay -->
+<audio id="oceanSound" loop>
+    <source src="audio/ocean.mp3">
+</audio>
+
+<div class="scene">
+    <div class="envelope" id="envelope">
+        
+        <div class="flap">
+            <img src="images/logo.png" class="logo" alt="لوگو">
+        </div>
+
+        <div class="front">
+            <div class="body-text-container">
+                <h1 class="envelope-title">سازمان بنادر و دریانوردی<br><span>آبادان</span></h1>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="viewer" id="viewer">
+    <span id="close">&times;</span>
+    <img src="images/invitation.jpg" id="bigImage" alt="دعوت‌نامه">
+</div>
+
+<audio id="openSound">
+    <source src="audio/open.mp3">
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>

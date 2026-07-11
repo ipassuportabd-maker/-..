@@ -1,0 +1,246 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Vazirmatn", sans-serif;
+}
+body {
+    background: #07111d;
+}
+
+/* پس‌زمینه */
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+/* صحنه */
+.scene {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    perspective: 1800px;
+    z-index: 1;
+}
+
+/* ========================================= */
+/* پاکت اصلی - سه‌بعدی‌تر و شیک‌تر */
+/* ========================================= */
+.envelope {
+    position: relative;
+    width: 420px;
+    height: 280px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    /* سایه عمیق و لوکس برای پاکت */
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.7)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    animation: floating 5s ease-in-out infinite;
+}
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+
+/* ========================================= */
+/* بدنه پاکت - چرمی‌تر و درخشان‌تر */
+/* ========================================= */
+.front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0 0 18px 18px;
+    /* گرادینت عمیق‌تر با درخشش ملایم */
+    background: linear-gradient(160deg, #1a4b7a 0%, #0d2b52 40%, #071b36 100%);
+    border: 4px solid rgba(255, 215, 120, 0.8);
+    box-shadow: inset 0 15px 30px rgba(255, 215, 120, 0.1);
+    overflow: hidden;
+    z-index: 5;
+}
+
+.front::before {
+    content: "";
+    position: absolute;
+    left: -40%;
+    top: -120%;
+    width: 70%;
+    height: 350%;
+    transform: rotate(25deg);
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.15), transparent);
+    animation: shine 6s linear infinite;
+}
+@keyframes shine {
+    100% { left: 170%; }
+}
+
+/* ========================================= */
+/* متن روی بدنه - طلایی‌تر و درخشان‌تر */
+/* ========================================= */
+.body-text-container {
+    position: absolute;
+    bottom: 15%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+.envelope-title {
+    font-family: 'Vazirmatn', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    text-align: center;
+    line-height: 1.4;
+    color: #f2d68a;
+    /* سایه طلایی عمیق و سه‌بعدی */
+    text-shadow:
+        0 0 15px rgba(212, 175, 55, 0.8),
+        0 0 35px rgba(212, 175, 55, 0.4),
+        2px 2px 0px #0a1a30,
+        -1px -1px 0px #0a1a30;
+    letter-spacing: 1px;
+    margin: 0;
+}
+.envelope-title span {
+    font-size: 22px;
+    display: block;
+    margin-top: 2px;
+}
+
+/* ========================================= */
+/* درب پاکت - ضخیم‌تر و درخشان‌تر */
+/* ========================================= */
+.flap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 52%;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    /* گرادینت تیره‌تر برای درب جهت ایجاد عمق */
+    background: linear-gradient(160deg, #0a2a52 0%, #031429 100%);
+    border: 4px solid rgba(255, 215, 120, 0.8);
+    border-bottom: none;
+    transform-origin: top;
+    /* انیمیشن نرم‌تر و شیک‌تر */
+    transition: transform 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    backface-visibility: hidden;
+}
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* لوگو */
+.logo {
+    width: 115px;
+    user-select: none;
+    pointer-events: none;
+    filter: brightness(1.2) sepia(1) saturate(5) drop-shadow(0 0 15px gold);
+    animation: goldGlow 3s ease-in-out infinite;
+}
+@keyframes goldGlow {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1.2) sepia(1) drop-shadow(0 0 15px gold);
+    }
+    50% {
+        transform: scale(1.06);
+        filter: brightness(1.7) sepia(1) drop-shadow(0 0 35px gold);
+    }
+}
+
+/* ========================================= */
+/* نمایشگر تمام صفحه (Viewer) - شیک و لوکس */
+/* ========================================= */
+.viewer {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 9999;
+}
+
+.viewer.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.viewer img {
+    max-width: 95%;
+    max-height: 92vh;
+    border-radius: 16px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9), 0 0 0 4px rgba(255, 215, 120, 0.3);
+    transform: scale(0.85);
+    transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.viewer.show img {
+    transform: scale(1);
+}
+
+#close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 50px;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 10000;
+    user-select: none;
+}
+
+#close:hover {
+    transform: rotate(90deg) scale(1.1);
+    color: #ffffff;
+}
+
+/* ========================================= */
+/* موبایل (ریسپانسیو) */
+/* ========================================= */
+@media(max-width:768px) {
+    .envelope {
+        width: 320px;
+        height: 220px;
+    }
+    .logo {
+        width: 85px;
+    }
+    .envelope-title {
+        font-size: 16px;
+    }
+    .envelope-title span {
+        font-size: 18px;
+    }
+    .body-text-container {
+        bottom: 12%;
+    }
+    #close {
+        top: 20px;
+        right: 20px;
+        font-size: 40px;
+    }
+}
